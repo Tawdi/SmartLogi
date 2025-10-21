@@ -6,11 +6,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "livreur")
-public class Livreur {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Livreur extends BaseEntity{
 
     @Column(nullable = false)
     private String nom;
@@ -39,13 +35,6 @@ public class Livreur {
     }
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getNom() {
         return nom;
@@ -101,6 +90,6 @@ public class Livreur {
 
     @Override
     public String toString() {
-        return "Livreur{id=" + id + ", nom='" + nom + "', prenom='" + prenom + "', vehicule='" + vehicule + "', telephone='" + telephone + "'}";
+        return "Livreur{id=" + getId() + ", nom='" + nom + "', prenom='" + prenom + "', vehicule='" + vehicule + "', telephone='" + telephone + "'}";
     }
 }
