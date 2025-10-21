@@ -4,11 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "colis")
-public class Colis {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Colis extends BaseEntity   {
 
     @Column(nullable = false)
     private String destinataire;
@@ -44,13 +40,6 @@ public class Colis {
     }
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getDestinataire() {
         return destinataire;
@@ -94,6 +83,6 @@ public class Colis {
 
     @Override
     public String toString() {
-        return "Colis{id=" + id + ", destinataire='" + destinataire + "', adresse='" + adresse + "', poids=" + poids + ", statut='" + statut + "', idLivreur=" + (livreur != null ? livreur.getId() : null) + "}";
+        return "Colis{id=" + getId() + ", destinataire='" + destinataire + "', adresse='" + adresse + "', poids=" + poids + ", statut='" + statut + "', idLivreur=" + (livreur != null ? livreur.getId() : null) + "}";
     }
 }
