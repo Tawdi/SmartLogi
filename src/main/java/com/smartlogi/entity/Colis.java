@@ -38,6 +38,13 @@ public class Colis extends BaseEntity   {
         this.poids = poids;
         this.statut = statut;
     }
+    public Colis(String destinataire, String adresse, double poids, Statut statut , Livreur livreur) {
+        this.destinataire = destinataire;
+        this.adresse = adresse;
+        this.poids = poids;
+        this.statut = statut;
+        this.setLivreur(livreur);
+    }
 
     // Getters and Setters
 
