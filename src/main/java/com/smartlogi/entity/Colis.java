@@ -1,5 +1,6 @@
 package com.smartlogi.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,6 +22,7 @@ public class Colis extends BaseEntity   {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_livreur", nullable = true)
+    @JsonIgnore
     private Livreur livreur;
 
     // Enum for statut

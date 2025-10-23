@@ -3,6 +3,7 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:jpa="http://www.springframework.org/schema/data/jpa"
        xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
        xmlns:tx="http://www.springframework.org/schema/tx"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                            http://www.springframework.org/schema/beans/spring-beans.xsd
@@ -10,16 +11,33 @@
                            http://www.springframework.org/schema/data/jpa/spring-jpa.xsd
                            http://www.springframework.org/schema/context
                            http://www.springframework.org/schema/context/spring-context.xsd
+                           http://www.springframework.org/schema/mvc
+                           http://www.springframework.org/schema/mvc/spring-mvc.xsd
                            http://www.springframework.org/schema/tx
                            http://www.springframework.org/schema/tx/spring-tx.xsd">
 
-<!-- Enable Property Placeholder -->
+
+<!--    xmlns:mvc="http://www.springframework.org/schema/mvc"-->
+
+<!--    http://www.springframework.org/schema/mvc-->
+<!--    http://www.springframework.org/schema/mvc/spring-mvc.xsd-->
+
+    <!-- Enable Property Placeholder -->
     <context:property-placeholder location="classpath:application.properties"/>
 
     <!-- Enable JPA repositories -->
     <jpa:repositories base-package="com.smartlogi.repository"/>
 
+    <!-- Enable MVC annotations -->
+    <mvc:annotation-driven/>
+
     <context:component-scan base-package="com.smartlogi"/>
+
+<!--    &lt;!&ndash; Configure view resolver for JSP &ndash;&gt;-->
+<!--    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">-->
+<!--        <property name="prefix" value="/WEB-INF/views/"/>-->
+<!--        <property name="suffix" value=".jsp"/>-->
+<!--    </bean>-->
 
     <!-- DataSource for PostgreSQL -->
     <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
@@ -56,8 +74,29 @@
     <!-- Enable transaction management -->
     <tx:annotation-driven transaction-manager="transactionManager"/>
 
+    <!-- API Controller Beans -->
+
+
+    <bean name="colisRestController" class="com.smartlogi.controller.ColisRestController">
+        <property name="colisService" ref="colisService"/>
+    </bean>
+
+    <bean id="livreurRestController" class="com.smartlogi.controller.LivreurRestController">
+        <property name="livreurService" ref="livreurService"/>
+    </bean>
+
+
+    <!-- JSON Message Converter -->
+    <bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter">
+        <property name="messageConverters">
+            <list>
+                <bean class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter"/>
+            </list>
+        </property>
+    </bean>
+
     <!-- Service Beans -->
-<!--     LivreurService with Constructor Injection -->
+    <!-- LivreurService with Constructor Injection -->
     <bean id="livreurService" class="com.smartlogi.service.LivreurService" scope="singleton">
         <constructor-arg ref="livreurRepository"/>
     </bean>

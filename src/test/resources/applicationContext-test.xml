@@ -60,7 +60,7 @@
     <!-- Service Beans -->
     <!--     LivreurService with Constructor Injection -->
     <bean id="livreurService" class="com.smartlogi.service.LivreurService" scope="singleton">
-        <constructor-arg ref="livreurRepository"/>
+        <constructor-arg  ref="livreurRepository"/>
     </bean>
 
     <!-- ColisService with Setter and Property Injection -->

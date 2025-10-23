@@ -1,5 +1,6 @@
 package com.smartlogi.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public class Livreur extends BaseEntity{
     private String telephone;
 
     @OneToMany(mappedBy = "livreur", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Colis> colis = new ArrayList<>();
 
     // Default constructor for JPA
