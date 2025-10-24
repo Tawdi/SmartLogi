@@ -20,7 +20,7 @@ public class LivreurRestController {
         this.livreurService = livreurService;
     }
 
-    @GetMapping
+    @GetMapping({"", "/"})
     public ResponseEntity<List<Livreur>> getAllLivreurs() {
         List<Livreur> list =  livreurService.getAllLivreurs();
         return ResponseEntity.ok(list);
@@ -36,6 +36,41 @@ public class LivreurRestController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
 
+    }
+
+    @PostMapping({"", "/"})
+    public ResponseEntity<Livreur> createLivreur(@RequestBody Livreur livreur){
+
+        try {
+            Livreur created = livreurService.createLivreur(livreur);
+            return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Livreur> updateLivreur(@PathVariable("id") String id ,@RequestBody Livreur livreur ){
+        try {
+            Livreur updated = livreurService.updateLivreur(id,livreur);
+            return ResponseEntity.ok(updated);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteLivreur(@PathVariable("id") String id){
+
+        try {
+            livreurService.deleteLivreur(id);
+            return ResponseEntity.noContent().build();
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
 
