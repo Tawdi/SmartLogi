@@ -1,18 +1,15 @@
 package com.smartlogi.repository;
 
-
 import com.smartlogi.entity.Livreur;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 
 public class LivreurRepositoryTest {
 
@@ -30,7 +27,8 @@ public class LivreurRepositoryTest {
 
     @Test
     public void testCreateLivreur() {
-        Livreur livreur = new Livreur("Fatima", "Zahra", "55555", "0987654321");
+        // Use valid Moroccan phone number and proper vehicle name
+        Livreur livreur = new Livreur("Fatima", "Zahra", "Moto", "0634567890");
         repo.save(livreur);
 
         List<Livreur> allLivreurs = repo.findAll();
@@ -40,7 +38,8 @@ public class LivreurRepositoryTest {
 
     @Test
     public void testReadLivreurById() {
-        Livreur livreur = new Livreur("Omar", "Ali", "33333", "123456789");
+        // Use valid Moroccan phone number and proper vehicle name
+        Livreur livreur = new Livreur("Omar", "Ali", "Voiture", "0645678901");
         repo.save(livreur);
 
         Optional<Livreur> found = repo.findById(livreur.getId());
@@ -50,24 +49,28 @@ public class LivreurRepositoryTest {
 
     @Test
     public void testUpdateLivreur() {
-        Livreur livreur = new Livreur("Ahmed", "Gfd", "8765", "7654567891");
+        // Use valid Moroccan phone number and proper vehicle name
+        Livreur livreur = new Livreur("Ahmed", "Ben", "Camion", "0656789012");
         repo.save(livreur);
 
-        // Mettre à jour
-        livreur.setTelephone("111111");
+        // Mettre à jour with valid phone number
+        livreur.setTelephone("0667890123");
         repo.save(livreur);
 
         Livreur updated = repo.findById(livreur.getId()).get();
-        assertEquals("111111", updated.getTelephone());
+        assertEquals("0667890123", updated.getTelephone());
     }
 
     @Test
     public void testDeleteLivreur() {
-        Livreur livreur = new Livreur("JK", "Aze", "2345", "1234576541");
+        // Use valid Moroccan phone number and proper vehicle name
+        Livreur livreur = new Livreur("Karim", "Mourad", "Vélo", "0678901234");
         repo.save(livreur);
 
         repo.deleteById(livreur.getId());
-        assertTrue(repo.findAll().isEmpty());
+
+        List<Livreur> allLivreurs = repo.findAll();
+        assertTrue(allLivreurs.isEmpty(), "Tous les livreurs devraient être supprimés");
     }
 
     @AfterEach
