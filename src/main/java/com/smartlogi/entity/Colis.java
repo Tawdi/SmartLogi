@@ -2,20 +2,32 @@ package com.smartlogi.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "colis")
 public class Colis extends BaseEntity   {
 
+    @NotBlank(message = "Destinataire is mandatory")
+    @Size(min = 2, max = 100, message = "Destinataire must be between 2 and 100 characters")
     @Column(nullable = false)
     private String destinataire;
 
+
+    @NotBlank(message = "Adresse is mandatory")
+    @Size(min = 5, max = 255, message = "Adresse must be between 5 and 255 characters")
     @Column(nullable = false)
     private String adresse;
 
+
+    @NotNull(message = "Poids is mandatory")
+    @Positive(message = "Poids must be positive")
+    @DecimalMin(value = "0.1", message = "Poids must be at least 0.1 kg")
+    @DecimalMax(value = "100.0", message = "Poids cannot exceed 100 kg")
     @Column(nullable = false)
     private double poids;
 
+    @NotNull(message = "Statut is mandatory")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Statut statut;

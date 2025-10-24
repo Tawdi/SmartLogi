@@ -3,21 +3,22 @@ package com.smartlogi.service;
 import com.smartlogi.entity.Livreur;
 import com.smartlogi.exception.ResourceNotFoundException;
 import com.smartlogi.repository.LivreurRepository;
+import com.smartlogi.util.ValidationUtil;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.UUID;
 
 public class LivreurService {
 
     private final LivreurRepository livreurRepository;
 
     public LivreurService(LivreurRepository repository) {
-
         livreurRepository = repository;
     }
+
     @Transactional
     public Livreur createLivreur(Livreur livreur) {
+        ValidationUtil.validate(livreur);
         return livreurRepository.save(livreur);
     }
 
@@ -36,6 +37,7 @@ public class LivreurService {
     public Livreur updateLivreur(String id, Livreur updatedLivreur) {
         Livreur existingLivreur = livreurRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Livreur not found with id: " + id));
+        ValidationUtil.validate(updatedLivreur, "Invalid livreur data");
         existingLivreur.setNom(updatedLivreur.getNom());
         existingLivreur.setPrenom(updatedLivreur.getPrenom());
         existingLivreur.setVehicule(updatedLivreur.getVehicule());

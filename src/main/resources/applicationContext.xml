@@ -74,6 +74,12 @@
     <!-- Enable transaction management -->
     <tx:annotation-driven transaction-manager="transactionManager"/>
 
+
+
+    <!-- Validator -->
+    <bean id="validator" class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean"/>
+
+
     <!-- API Controller Beans -->
 
 

@@ -5,6 +5,7 @@ import com.smartlogi.entity.Livreur;
 import com.smartlogi.exception.ResourceNotFoundException;
 import com.smartlogi.repository.ColisRepository;
 import com.smartlogi.repository.LivreurRepository;
+import com.smartlogi.util.ValidationUtil;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -27,6 +28,7 @@ public class ColisService {
 
     @Transactional
     public Colis createColis(Colis colis) {
+        ValidationUtil.validate(colis);
         return colisRepository.save(colis);
     }
 
@@ -45,6 +47,9 @@ public class ColisService {
     public Colis updateColis(String id, Colis updatedColis) {
         Colis existingColis = colisRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Colis not found with id: " + id));
+
+        ValidationUtil.validate(updatedColis, "Invalid colis data");
+
         existingColis.setDestinataire(updatedColis.getDestinataire());
         existingColis.setAdresse(updatedColis.getAdresse());
         existingColis.setPoids(updatedColis.getPoids());

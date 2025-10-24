@@ -2,6 +2,8 @@ package com.smartlogi.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,15 +11,26 @@ import java.util.List;
 @Table(name = "livreur")
 public class Livreur extends BaseEntity{
 
+
+    @NotBlank(message = "Nom is mandatory")
+    @Size(min = 2, max = 50, message = "Nom must be between 2 and 50 characters")
+    @Pattern(regexp = "^[a-zA-ZÀ-ÿ\\s\\-']+$", message = "Nom can only contain letters, spaces, hyphens, and apostrophes")
     @Column(nullable = false)
     private String nom;
 
+    @NotBlank(message = "Prenom is mandatory")
+    @Size(min = 2, max = 50, message = "Prenom must be between 2 and 50 characters")
+    @Pattern(regexp = "^[a-zA-ZÀ-ÿ\\s\\-']+$", message = "Prenom can only contain letters, spaces, hyphens, and apostrophes")
     @Column(nullable = false)
     private String prenom;
 
+    @NotBlank(message = "Vehicule is mandatory")
+    @Size(min = 2, max = 50, message = "Vehicule must be between 2 and 50 characters")
     @Column(nullable = false)
     private String vehicule;
 
+    @NotBlank(message = "Telephone is mandatory")
+    @Pattern(regexp = "^(\\+212|0)[1-9](\\d{2}){4}$", message = "Telephone must be a valid Maroc phone number")
     @Column(nullable = false)
     private String telephone;
 
